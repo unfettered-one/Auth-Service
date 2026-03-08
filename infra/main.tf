@@ -20,10 +20,11 @@ module "auth_service" {
 
   lambda_execution_policy_arn = aws_iam_policy.lambda_dynamodb_policy.arn
   environment_variables = {
-    USER_JSON_RECORD  = "data/user_records.json"
-    USER_DYNAMO_TABLE = "${var.service_name}-user-records-${var.stage}"
-    ENVIRONMENT       = var.stage
-    JWT_SECRET_KEY    = data.aws_ssm_parameter.jwt_secret.value
+    USER_JSON_RECORD     = "data/user_records.json"
+    USER_DYNAMO_TABLE    = "${var.service_name}-user-records-${var.stage}"
+    REVOKED_TOKENS_TABLE = "${var.service_name}-revoked-tokens-${var.stage}"
+    ENVIRONMENT          = var.stage
+    JWT_SECRET_KEY       = data.aws_ssm_parameter.jwt_secret.value
   }
 
   create_http_api = false
@@ -32,5 +33,6 @@ module "auth_service" {
       gsi           = "email-index"
       new_attribute = "email"
     }
+    "${var.service_name}-revoked-tokens-${var.stage}" = {}
   }
 }
