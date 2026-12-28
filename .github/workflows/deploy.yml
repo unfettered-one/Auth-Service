@@ -3,8 +3,8 @@ name: "Deploy Auth Service"
 on:
   push:
     branches:
-      # - "**"
-      - "main"
+      - "**"
+      # - "main"
 
 jobs:
   deploy:
@@ -12,7 +12,7 @@ jobs:
       id-token: write
       contents: read
       packages: write
-    uses: unfettered-one/Infra/.github/workflows/main.yml@main
+    uses: unfettered-one/Infra/.github/workflows/main.yml@feat/zip-job
     with:
       role_arn: "arn:aws:iam::815817733987:role/terraform-deploy-role-dev"
       aws_region: "ap-south-1"
@@ -28,4 +28,5 @@ jobs:
       service_name: "auth-service"
       stage: dev
       main_file: "main.py"
+      branch_name: "feat/zip-job"
     secrets: inherit

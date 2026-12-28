@@ -3,7 +3,7 @@ locals {
 }
 
 module "auth_service" {
-  source = "github.com/unfettered-one/Infra//core?ref=main"
+  source = "github.com/unfettered-one/Infra//core?ref=feat/zip-job"
 
   service_name = var.service_name
   stage        = var.stage
@@ -26,9 +26,11 @@ module "auth_service" {
     JWT_SECRET_KEY    = data.aws_ssm_parameter.jwt_secret.value
   }
 
-  create_http_api     = false
-  enable_dynamodb     = true
-  dynamodb_table_name = "auth-service-user-records-${var.stage}"
-  gsi                 = "email-index"
-  new_attribute       = "email"
+  create_http_api = false
+  dynamodb_tables = {
+    "${var.service_name}-user-records-${var.stage}" = {
+      gsi           = "email-index"
+      new_attribute = "email"
+    }
+  }
 }
