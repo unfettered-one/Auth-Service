@@ -3,7 +3,7 @@ locals {
 }
 
 module "auth_service" {
-  source = "github.com/unfettered-one/Infra//core?ref=v1.0.0"
+  source = "github.com/unfettered-one/Infra//core?ref=v1.2.0"
 
   service_name = var.service_name
   stage        = var.stage
