@@ -5,3 +5,6 @@ __pycache__/
 auth_service/auth_service.egg-info/
 data/user_records.json
 temp.py
+AGENTS.md
+infra/.terraform/
+infra/backend.hcl
