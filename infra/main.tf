@@ -3,7 +3,7 @@ locals {
 }
 
 module "auth_service" {
-  source = "github.com/unfettered-one/Infra//core?ref=feat/zip-job"
+  source = "github.com/unfettered-one/Infra//core?ref=main"
 
   service_name = var.service_name
   stage        = var.stage
