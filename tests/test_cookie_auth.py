@@ -13,10 +13,10 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
 from fastapi.testclient import TestClient
 from auth_service.main import app
+from auth_service.models import auth as auth_models
 from auth_service.models.auth import (
     LoginResponse,
     TokenRefreshResponse,
-    LogoutRequestModel,
 )
 from auth_service.models.users import UserResponse
 
@@ -249,17 +249,12 @@ def test_token_type_is_cookie():
 
 def test_logout_model_no_longer_requires_token():
     """
-    Test that LogoutRequestModel no longer requires refresh_token in body.
+    Logout takes no body model. The refresh token comes from the cookie,
+    so the old LogoutModel and LogoutRequestModel are deleted.
     """
-    from auth_service.models.auth import LogoutRequestModel, LogoutModel
-
-    # This should not raise validation error
-    try:
-        logout_data = LogoutModel()
-        logout_model = LogoutRequestModel(data=logout_data)
-        print("✓ LogoutRequestModel accepts empty LogoutModel")
-    except Exception as e:
-        print(f"✗ LogoutRequestModel validation failed: {e}")
+    assert not hasattr(auth_models, "LogoutModel")
+    assert not hasattr(auth_models, "LogoutRequestModel")
+    print("✓ Logout has no body model")
 
 
 if __name__ == "__main__":
